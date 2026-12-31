@@ -2,6 +2,11 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 
 def find_similar_products(X_scaled, product_index, top_n=5):
+    if top_n < 1:
+        raise ValueError("top_n must be at least 1.")
+
+    if product_index < 0 or product_index >= len(X_scaled):
+        raise ValueError("product_index is out of range.")
 
     # Calculate similarity between products
     similarity_matrix = cosine_similarity(X_scaled)

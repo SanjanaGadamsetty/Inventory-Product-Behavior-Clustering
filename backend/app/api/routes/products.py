@@ -1,5 +1,5 @@
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 
 from ...services.dataset_service import load_dataset
 from ...ml.preprocessing import preprocess_features
@@ -31,7 +31,10 @@ def get_products():
 
 
 @router.get("/{sku_id}/similar")
-def get_similar_products(sku_id: str, top_n: int = 5):
+def get_similar_products(
+    sku_id: str,
+    top_n: int = Query(default=5, ge=1)
+):
 
     try:
         df = load_dataset()
@@ -48,7 +51,7 @@ def get_similar_products(sku_id: str, top_n: int = 5):
 
         product_index = matching_indices[0]
 
-        X_scaled, scaler = preprocess_features(df)
+        X_scaled, _ = preprocess_features(df)
 
         similar = find_similar_products(
             X_scaled,
