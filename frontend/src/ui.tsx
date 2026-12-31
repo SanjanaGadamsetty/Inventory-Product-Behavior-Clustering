@@ -13,7 +13,7 @@ export function useLoad<T>(fn: () => Promise<T>, deps: DependencyList = []) {
 }
 
 export const Status = ({ error }: { error?: string }) =>
-  error ? <p className="error" role="alert">{error}</p> : <p className="loading">Loading…</p>;
+  error ? <p className="error" role="alert">{error}</p> : <p className="loading" role="status">Loading inventory information…</p>;
 
 export const Page = ({ title, note, children }: { title: string; note: string; children: ReactNode }) => (
   <>
@@ -37,7 +37,7 @@ export function Shelf({ groups }: { groups: { id: number; size: number }[] }) {
 
 export const ProfileTable = ({ rows }: { rows: ReturnType<typeof profiles> }) => (
   <div className="scroll"><table>
-    <thead><tr><th>Cluster</th><th>Products</th>{FEATURES.map(([k, l]) => <th key={k}>{l}</th>)}</tr></thead>
+    <thead><tr><th>Behaviour Group</th><th>Products</th>{FEATURES.map(([k, l]) => <th key={k}>{l}</th>)}</tr></thead>
     <tbody>{rows.map((r) => (
       <tr key={r.id}>
         <td><i style={{ background: color(r.id) }} />{name(r.id)}</td><td>{r.size}</td>
