@@ -8,11 +8,11 @@ import ModelLab from "./pages/ModelLab";
 import Reports from "./pages/Reports";
 
 const pages = {
-  dashboard: ["Overview", Dashboard],
-  products: ["Products", ProductExplorer],
-  clusters: ["Behaviour Groups", ClusterExplorer],
-  insights: ["Insights", Insights],
-  reports: ["Reports", Reports],
+  dashboard: ["Home", Dashboard],
+  products: ["All products", ProductExplorer],
+  clusters: ["Product groups", ClusterExplorer],
+  insights: ["Tips", Insights],
+  reports: ["Downloads", Reports],
   models: ["Advanced Analysis", ModelLab],
   dataset: ["Inventory Data", DatasetExplorer],
 } as const;
@@ -41,7 +41,7 @@ export default function App() {
           })}
         </div>
         <div className="secondary-navigation">
-          <span>Technical</span>
+          <span>For experts</span>
           <a href="#models" aria-current={key === "models" ? "page" : undefined}>Advanced Analysis</a>
         </div>
       </nav>
