@@ -1,101 +1,199 @@
-# 📦 Inventory Product Behavior Clustering
+# Inventory Product Behaviour Clustering
 
-Not every product sells the same way. Some move every day, some sit on the shelf for weeks, and some run out when you least expect it. This project groups products with similar behaviour, so that inventory planners can think about each group differently instead of using one restocking rule for everything.
+A complete inventory analysis application that helps users understand product demand, stock shortages, supplier delivery times, and storage patterns.
 
-Built as part of the Big Bucks Innovation Machine Learning Internship (Project 10).
+The application turns inventory data into easy-to-understand behaviour groups. It also includes product search, insights, reports, CSV/Excel/PDF exports, and an optional advanced analysis section.
 
-## What you can do with it
+> This project uses a synthetic starter dataset. It is designed for learning and demonstration, not real purchasing decisions.
 
-- **See the big picture** on a dashboard of cluster sizes and average behaviour
-- **Look up any SKU** to find its cluster and five most similar products
-- **Try different methods** (K-Means, Agglomerative, DBSCAN) and change their settings
-- **Compare quality** using Silhouette, Davies-Bouldin and Calinski-Harabasz scores
-- **Download** cluster assignments and profiles as CSV
+## What the application includes
 
-## The data
+- **Overview** - A simple summary of products, behaviour groups, stock shortages, and demand changes.
+- **Products** - Search products, apply filters, sort the table, and open a detailed product view.
+- **Behaviour Groups** - Compare similar inventory patterns and see which products belong to each group.
+- **Insights** - Review demand, stock, supplier delivery, and behaviour-group observations.
+- **Reports** - Create inventory summaries and download CSV, Excel, or PDF reports.
+- **Advanced Analysis** - Compare technical grouping methods and analysis settings.
 
-`dataset/raw/10_inventory_product_behavior.csv` has 3,500 products. Six features are used for clustering:
+## Technology
 
-| Column | Meaning |
+| Area | Technology |
 |---|---|
-| `sales_frequency_month` | How often the product sells in a month |
-| `average_monthly_demand` | Average demand per month |
-| `demand_variability_cv` | How unpredictable the demand is |
-| `supplier_lead_time_days` | Days the supplier takes to deliver |
-| `stockout_events_12m` | Stockouts in the last 12 months |
-| `storage_volume_litres` | Storage space per product |
+| Backend | Python, FastAPI |
+| Data and analysis | pandas, scikit-learn |
+| Frontend | React, TypeScript, Vite |
+| Reports | CSV, openpyxl, ReportLab |
+| Exploration | Jupyter notebooks |
 
-`sku_id` is used only to identify products, never as a model input. Features are standardised before clustering.
+## Requirements
 
-## Tech stack
+Before starting, install:
 
-- **Backend:** Python, FastAPI, pandas, scikit-learn
-- **Frontend:** React, TypeScript, Vite
-- **Analysis:** Jupyter notebooks
+- Python 3.11 or newer
+- Node.js 18 or newer
+- npm
 
-## Getting started
+## Quick start on Windows
 
-You need Python 3.11 or newer and Node.js 18 or newer. The commands below are for Windows PowerShell.
+Open **PowerShell** in the project folder.
 
-**1. Clone the repository**
-
-```powershell
-git clone https://github.com/SanjanaGadamsetty/Inventory-Product-Behavior-Clustering.git
-cd Inventory-Product-Behavior-Clustering
-```
-
-**2. Start the backend**
+### 1. Create the Python environment
 
 ```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\python -m pip install fastapi uvicorn pandas scikit-learn
-.\.venv\Scripts\python -m uvicorn app.main:app --port 8000
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r backend\requirements.txt
 ```
 
-API docs are at `http://localhost:8000/docs`.
+If `py -3.12` is unavailable, use your installed Python version:
 
-**3. Start the frontend** (in a second terminal, from the project folder)
+```powershell
+py -3.11 -m venv .venv
+```
+
+### 2. Start the backend
+
+Keep the Python environment active, then run:
+
+```powershell
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+The backend will be available at:
+
+- Application: http://127.0.0.1:8000
+- API documentation: http://127.0.0.1:8000/docs
+- Health check: http://127.0.0.1:8000/health
+
+### 3. Start the frontend
+
+Open a second PowerShell window in the project folder:
 
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open http://127.0.0.1:5173.
 
-## API overview
+The frontend sends `/api` requests to the backend running on port `8000`.
+
+## Available application sections
+
+| Section | Purpose |
+|---|---|
+| Overview | See the overall inventory picture |
+| Products | Search and inspect individual products |
+| Behaviour Groups | Compare similar product patterns |
+| Insights | Review calculated inventory patterns |
+| Reports | Preview and download analysis reports |
+| Advanced Analysis | Configure and compare grouping methods |
+
+## Inventory data
+
+The application reads:
+
+```text
+dataset/raw/10_inventory_product_behavior.csv
+```
+
+It contains 3,500 products and the following inventory fields:
+
+| Field | Simple meaning |
+|---|---|
+| Product ID | A unique identifier for each product |
+| Average Monthly Demand | The typical demand for the product each month |
+| Monthly Sales Frequency | How frequently sales occur each month |
+| Demand Variability | How noticeably demand changes over time |
+| Supplier Delivery Time | Approximately how many days delivery takes |
+| Stock Shortage Events | Recorded periods when stock was unavailable |
+| Storage Volume | The volume occupied by the product |
+
+## Main API endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/dataset/summary` | Columns, types and missing values |
-| GET | `/api/products/` | All products |
-| GET | `/api/products/{sku_id}/similar` | Similar products |
-| POST | `/api/clustering/run` | K-Means |
-| POST | `/api/clustering/run/agglomerative` | Agglomerative |
-| POST | `/api/clustering/run/dbscan` | DBSCAN |
-| GET | `/api/evaluation/run?algorithm=kmeans` | Quality scores |
-| GET | `/api/reports/cluster-profiles` | Average values per cluster |
+| `GET` | `/api/dataset/summary` | Inventory data summary |
+| `GET` | `/api/products/` | Product list |
+| `GET` | `/api/products/{product_id}/similar` | Similar products |
+| `POST` | `/api/clustering/run?n_clusters=3` | Identify three behaviour groups |
+| `POST` | `/api/clustering/run/agglomerative?n_clusters=3` | Run an alternative grouping method |
+| `POST` | `/api/clustering/run/dbscan?eps=1.5&min_samples=5` | Run the DBSCAN grouping method |
+| `GET` | `/api/evaluation/run?algorithm=kmeans` | View grouping comparison measures |
+| `GET` | `/api/reports/cluster-profiles` | View behaviour-group averages |
+| `GET` | `/api/reports/export` | Download a CSV, Excel, or PDF report |
+
+## Running reports
+
+Reports can be downloaded from the **Reports** page.
+
+Supported formats:
+
+- **CSV** - Simple spreadsheet-compatible data
+- **Excel** - A workbook with separate summary, group, product, and insight sheets
+- **PDF** - A readable report for printing or sharing
+
+Reports can include:
+
+- Inventory overview
+- Behaviour-group details
+- Product-level details
+- Calculated inventory insights
+
+## Running tests
+
+Backend tests:
+
+```powershell
+cd backend
+py -m pytest -q
+```
+
+Frontend build:
+
+```powershell
+cd frontend
+npm run build
+```
 
 ## Project structure
 
+```text
+backend/
+  app/
+    api/routes/       API endpoints
+    ml/               Grouping and evaluation logic
+    services/         Inventory data services
+  tests/              Backend integration tests
+
+frontend/
+  src/
+    pages/            Application pages
+    api.ts            API functions and shared formatting
+    App.tsx           Navigation and page routing
+    styles.css        Shared application styling
+
+dataset/
+  raw/                Inventory CSV file
+
+docs/                 Project documentation
+notebooks/            Data and analysis notebooks
 ```
-backend/     FastAPI app and ML code
-frontend/    React dashboard
-dataset/     Raw CSV data
-notebooks/   EDA, preprocessing and model comparison
-docs/        Project documentation
-```
 
-## Please keep in mind
+## Understanding the results
 
-- The data is **synthetic**. Results do not describe real products or real business performance.
-- Clusters are a starting point for human judgement. The system never places purchase orders.
-- The API has no authentication, so run it locally only.
+Behaviour groups describe patterns in the available inventory data. They do not prove cause or predict future outcomes.
 
-## Contributors
+Products in the same behaviour group may still differ. Insights and attention signals should be used for further review, not as automatic purchasing recommendations.
 
-- [Sanjana Gadamsetty](https://github.com/SanjanaGadamsetty)
-- [Ashwandhika R](https://github.com/Ashwandhika-R)
-- [Avanthika I](https://github.com/avanthikai1607-stack)
+## Documentation
+
+Additional project documents are available in [docs](docs):
+
+- [Project overview](docs/project_overview.md)
+- [Methodology](docs/methodology.md)
+- [Dataset dictionary](docs/dataset_dictionary.md)
+- [API documentation](docs/api_documentation.md)
+- [Findings](docs/findings.md)
