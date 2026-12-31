@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from .api.routes import dataset
+from .api.routes import dataset, clustering, evaluation, products, reports
 
 app = FastAPI(
     title="Inventory Product Behavior Clustering API",
@@ -26,4 +26,8 @@ def health_check():
     }
 
 
+app.include_router(clustering.router)
 app.include_router(dataset.router)
+app.include_router(evaluation.router)
+app.include_router(products.router)
+app.include_router(reports.router)
